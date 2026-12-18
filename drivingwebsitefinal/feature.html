@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>IDA - International Driving Academy</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Topbar Start -->
+<div class="container-fluid bg-dark text-light p-0">
+    <div class="row gx-0 d-flex align-items-center justify-content-between">
+        <div class="col-lg-7 px-5 text-start">
+            <div class="h-100 d-inline-flex align-items-center me-4">
+                <small class="fa fa-map-marker-alt text-primary me-2"></small>
+                <small data-translate="Warsaw,Poland">Warsaw,Poland</small>
+            </div>
+        </div>
+        <div class="col-lg-5 px-5 text-end d-flex align-items-center justify-content-end">
+            <div class="h-100 d-inline-flex align-items-center me-4">
+                <small class="fa fa-phone-alt text-primary me-2"></small>
+                <small data-translate="+48 570 971 757">+48 570 971 757</small>
+            </div>
+            <div class="h-100 d-inline-flex align-items-center mx-2">
+                <a class="btn btn-square btn-link rounded-0 border-0 border-end border-secondary" 
+                   href="https://www.facebook.com/profile.php?id=61573520849727" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a class="btn btn-square btn-link rounded-0" 
+                   href="https://www.instagram.com/internationaldrivingacademy.pl/" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <!-- Language Selector as a Button in Topbar -->
+            <div class="dropdown ms-3 position-relative">
+                <button class="btn btn-sm btn-primary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa fa-globe"></i> Language
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown" style="z-index: 1050;">
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('ar')">العربية</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('pl')">Polish</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('ru')">Русский</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('tg')">Тоҷикӣ</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('ka')">ქართული</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeLanguage('uk')">Українська</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Topbar End -->
+
+<script>
+    function changeLanguage(lang) {
+        alert("Language changed to: " + lang);
+        // يمكنك تنفيذ أكواد تغيير اللغة هنا
+    }
+</script>
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5">
+            <img src="img/logo (2).png" alt="Logo" style="height: 100px;">
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a class="nav-item nav-link active" data-translate="Home" href="index.html">Home</a>
+                <a class="nav-item nav-link" data-translate="About" href="about.html">About</a>
+                <a class="nav-item nav-link" data-translate="Courses" href="courses.html">Courses</a>
+                <a class="nav-item nav-link" data-translate="Contact" href="contact.html">Contact</a>
+                <a class="nav-item nav-link" data-translate="Login" href="login.html">Login</a>
+    
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-translate="Pages" href="#">Pages</a>
+                    <div class="dropdown-menu bg-light m-0">
+                    <a class="dropdown-item" data-translate="Feature" href="feature.html">Features</a>
+                    <a class="dropdown-item" data-translate="Appointment" href="appointment.html">Appointment</a>
+                    <a class="dropdown-item" data-translate="Our Team" href="team.html">Our Team</a>
+                    <a class="dropdown-item" data-translate="Testimonial" href="testimonial.html">Testimonial</a>
+                     <a class="dropdown-item" data-translate="administration" href="administration.html">Administration</a>
+                    </div>
+                    </div>
+                    
+                    </div>
+                    <a class="btn btn-primary py-4 px-lg-5 d-none d-lg-block" href="" data-translate="Get Started">Get Started<i class="fa fa-arrow-right ms-3"></i></a>
+                    
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h1 class="display-4 text-white animated slideInDown mb-4" data-translate="Features">Features</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#" data-translate="Home">Home</a></li>
+                    <li class="breadcrumb-item"><a class="text-white" href="#" data-translate="Pages">Pages</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page" data-translate="Features">Features</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- Page Header End -->
+
+
+    <!-- Features Start -->
+    <div class="container-xxl py-6">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <h6 class="text-primary text-uppercase mb-2" data-translate="Why Choose Us!">Why Choose Us!</h6>
+              <h1 class="display-6 mb-4" data-translate="Best Driving Training Agency In Your City">Best Driving Training Agency In Your City</h1>
+              <div class="row gy-5 gx-4">
+                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0 btn-square bg-primary me-3">
+                      <i class="fa fa-check text-white"></i>
+                    </div>
+                    <h5 class="mb-0" data-translate="Fully Licensed">Fully Licensed</h5>
+                  </div>
+                  <span data-translate="We are a fully licensed and accredited driving school.">We are a fully licensed and accredited driving school.</span>
+                </div>
+                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.2s">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0 btn-square bg-primary me-3">
+                      <i class="fa fa-check text-white"></i>
+                    </div>
+                    <h5 class="mb-0" data-translate="Online Tracking">Online Tracking</h5>
+                  </div>
+                  <span data-translate="Track your progress and schedule lessons easily online.">Track your progress and schedule lessons easily online.</span>
+                </div>
+                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0 btn-square bg-primary me-3">
+                      <i class="fa fa-check text-white"></i>
+                    </div>
+                    <h5 class="mb-0" data-translate="Afordable Fee">Afordable Fee</h5>
+                  </div>
+                  <span data-translate="We offer competitive pricing without compromising quality.">We offer competitive pricing without compromising quality.</span>
+                </div>
+                <div class="col-sm-6 wow fadeIn" data-wow-delay="0.4s">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0 btn-square bg-primary me-3">
+                      <i class="fa fa-check text-white"></i>
+                    </div>
+                    <h5 class="mb-0" data-translate="Best Trainers">Best Trainers</h5>
+                  </div>
+                  <span data-translate="Learn from experienced and friendly instructors.">Learn from experienced and friendly instructors.</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="position-relative overflow-hidden pe-5 pt-5 h-100" style="min-height: 400px;">
+                <img alt="" class="position-absolute w-100 h-100" src="img/about-1.jpg" style="object-fit: cover;" />
+                <img alt="" class="position-absolute top-0 end-0 bg-white ps-3 pb-3" src="img/about-2.jpg" style="width: 200px; height: 200px" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Footer Start -->
+<div class="container-fluid bg-dark text-light footer py-6 wow fadeIn" data-wow-delay="0.1s" style="width: 100%; margin: 0; padding-left: 0; padding-right: 0;">
+    <div class="container-fluid">
+        <div class="row g-5">
+            <!-- Follow Us Section -->
+ <!-- Follow Us Section -->
+ <div class="col-lg-3 col-md-6">
+    <h4 class="text-light mb-1" data-translate="Follow Us">Follow Us</h4>
+    <div class="d-flex flex-column align-items-start mt-1">
+        <a class="btn btn-link px-0 py-2" href="https://www.facebook.com/profile.php?id=61573520849727" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook-f"></i> Facebook
+        </a>
+        <a class="btn btn-link px-0 py-2" href="https://www.instagram.com/internationaldrivingacademy.pl/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+    </div>
+</div>
+
+
+            <!-- Get In Touch Section -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3" data-translate="Get In Touch">Get In Touch</h4>
+                <h2 class="text-primary mb-3">
+                    <i class="fa fa-car text-white me-2"></i>Drivin
+                </h2>
+                <p class="mb-2"><i class="fa fa-map-marker-alt me-2"></i><span data-translate="Address">Warsaw, Poland</span></p>
+                <p class="mb-2"><i class="fa fa-phone-alt me-2"></i><span data-translate="Phone">+48 570 971 757</span></p>
+                <p class="mb-2 d-inline-flex align-items-center">
+                    <i class="fa fa-envelope me-2"></i> 
+                    <span data-translate="Email">internationaldrivingacademy.pl@gmail.com</span>
+                </p>
+            </div>
+
+            <!-- Quick Links Section (إبعاد أكثر إلى اليمين) -->
+            <div class="col-lg-3 col-md-6 ms-lg-auto">
+                <h4 class="text-white mb-3" data-translate="Quick Links">Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a class="text-light d-block py-1" href="index.html">🏠 Home</a></li>
+                    <li><a class="text-light d-block py-1" href="about.html">📄 About Us</a></li>
+                    <li><a class="text-light d-block py-1" href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+
+
+
+   
+            
+
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright text-light py-4 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+        <div class="row">
+        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            © <a data-translate="International Driving Academy" href="#">International Driving Academy</a>, All Right Reserved.
+                        </div>
+        <div class="col-md-6 text-center text-md-end">
+        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                            Developed By <a data-translate="Aya Leghelimi" href="https://github.com/ayalegh">Aya Leghelimi</a>
+    
+        </div>
+        </div>
+        </div>
+    <a class="btn btn-lg btn-primary btn-lg-square back-to-top" href="#"><i class="bi bi-arrow-up"></i></a>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script src="language.js"></script></body>
+    </html>

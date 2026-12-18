@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Login - Drivin</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="css/style.css" rel="stylesheet"/>
+    <script type="module" src="login.js" defer></script>
+    <style>
+        body {
+            background: url('img/loginimg.jpg') no-repeat center center/cover;
+            height: 100vh;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        .language-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        .language-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            position: relative;
+        }
+        .language-menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background: white;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            width: 150px;
+            z-index: 1000;
+        }
+        .language-menu a {
+            display: block;
+            padding: 8px 12px;
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .language-menu a:hover {
+            background: #f0f0f0;
+        }
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="language-container">
+        <button class="language-button" onclick="toggleLanguageMenu()">
+            <i class="fa fa-globe"></i> Language
+        </button>
+        <ul id="languageMenu" class="language-menu">
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ar')">العربية</a></li>
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('pl')">Polish</a></li>
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ru')">Русский</a></li>
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('tg')">Тоҷикӣ</a></li>
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('ka')">ქართული</a></li>
+            <li><a class="dropdown-item" href="#" onclick="changeLanguage('uk')">Українська</a></li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleLanguageMenu() {
+            document.getElementById("languageMenu").classList.toggle("show");
+        }
+
+        function changeLanguage(lang) {
+            alert("Language changed to: " + lang);
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.language-button')) {
+                var dropdowns = document.getElementsByClassName("language-menu");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+
+    <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
+        <div class="card p-4 shadow" style="max-width: 400px; width: 100%;">
+            <h3 class="text-center">Login</h3>
+            <form>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+            <a href="signup.html" target="_blank" class="d-block text-center mt-3">Don't have an account? Sign up</a>
+        </div>
+    </div>
+
+    <script src="language.js"></script>
+
+</body>
+</html>

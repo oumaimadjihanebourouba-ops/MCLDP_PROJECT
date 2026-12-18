@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logging Out...</title>
+    <meta http-equiv="refresh" content="2;url=index.html">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .message {
+            font-size: 1.5rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="message">Logging out... You will be redirected shortly.</div>
+
+    <script>
+        // إذا كنت تستخدم تخزين بيانات الجلسة، قم بمسحها هنا
+        localStorage.removeItem("userToken"); // أو أي مفتاح مستخدم لتسجيل الدخول
+        sessionStorage.clear(); // إذا استخدمت sessionStorage
+
+        // يمكن أيضًا استخدام التوجيه اليدوي بدلاً من meta refresh
+        // setTimeout(() => window.location.href = "index.html", 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Driving Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #222;
+            text-align: center;
+            color: white;
+            font-family: 'Work Sans', sans-serif;
+        }
+        canvas {
+            background: url('road.jpg') repeat-y center center;
+            display: block;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Driving Game</h1>
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        
+        let car = {
+            x: 175,
+            y: 500,
+            width: 50,
+            height: 100,
+            speed: 5
+        };
+        
+        let obstacles = [];
+        let gameRunning = true;
+        
+        function drawCar() {
+            ctx.fillStyle = "blue";
+            ctx.fillRect(car.x, car.y, car.width, car.height);
+        }
+        
+        function drawObstacles() {
+            ctx.fillStyle = "red";
+            obstacles.forEach(obstacle => {
+                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+            });
+        }
+        
+        function moveObstacles() {
+            obstacles.forEach(obstacle => {
+                obstacle.y += 5;
+            });
+            
+            if (Math.random() < 0.02) {
+                obstacles.push({
+                    x: Math.random() * 350,
+                    y: 0,
+                    width: 50,
+                    height: 100
+                });
+            }
+            
+            obstacles = obstacles.filter(obstacle => obstacle.y < 600);
+        }
+        
+        function checkCollision() {
+            obstacles.forEach(obstacle => {
+                if (
+                    car.x < obstacle.x + obstacle.width &&
+                    car.x + car.width > obstacle.x &&
+                    car.y < obstacle.y + obstacle.height &&
+                    car.y + car.height > obstacle.y
+                ) {
+                    gameRunning = false;
+                    alert("Game Over!");
+                    document.location.reload();
+                }
+            });
+        }
+        
+        function updateGame() {
+            if (gameRunning) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawCar();
+                drawObstacles();
+                moveObstacles();
+                checkCollision();
+                requestAnimationFrame(updateGame);
+            }
+        }
+        
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowLeft" && car.x > 0) {
+                car.x -= car.speed;
+            } else if (event.key === "ArrowRight" && car.x < 350) {
+                car.x += car.speed;
+            }
+        });
+        
+        updateGame();
+    </script>
+</body>
+</html>

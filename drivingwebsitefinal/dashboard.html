@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title data-translate="dashboard">User Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link href="img/favicon.ico" rel="icon"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="css/style.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+     body {
+     background: url('img/dashbord.jpg') center center / cover no-repeat fixed;
+    background-size: cover;
+    transition: opacity 1s ease-in-out;
+    font-family: 'Arial', sans-serif; /* إضافة خط يدعم العربية */
+    font-size: 16px; /* تحديد حجم الخط الأساسي */
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+body.rtl .navbar,
+body.rtl .container {
+    direction: rtl;
+    text-align: right;
+}
+
+.language-selector {
+    border: none;
+    padding: 2px 10px;
+    background: #f8f9fa;
+    font-size: 0.8rem;
+    border-radius: 3px;
+    height: 25px;
+    width: auto;
+    align-self: center;
+    font-family: inherit; /* لضمان استخدام نفس الخط */
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    font-size: inherit; /* لضمان اتساق حجم الخط */
+}
+
+/* إضافة دعم أفضل للغة العربية */
+[lang="ar"] {
+    font-family: 'Cairo', 'Arial', sans-serif;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+</style>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0 shadow-sm">
+        <a class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5" href="dashboard.html">
+            <img src="img/logo (2).png" alt="Logo" style="height: 100px;">
+        </a>
+        <button class="navbar-toggler me-4" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav ms-auto p-4 p-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html" data-translate="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="lessons.html" data-translate="Lessons">Lessons</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="test.html" data-translate="Test">Test</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger" href="logout.html" data-translate="Log Out">Log Out</a>
+                </li>
+                <li class="nav-item d-flex align-items-center ms-3">
+                    <select id="language-selector" class="form-select form-select-sm">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="pl">Polski</option>
+                      
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    
+    <div class="container mt-5">
+        <h2 data-translate="Welcome to Your Dashboard">Welcome to Your Dashboard</h2>
+        <p data-translate="Access your lessons, take tests, and enjoy your learning experience.">Access your lessons, take tests, and enjoy your learning experience.</p>
+        <div class="card p-4 mt-3">
+            <h5 data-translate="Play Area">Play Area</h5>
+            <p data-translate="This is a small interactive section for users.">This is a small interactive section for users.</p>
+            <a href="play.html" class="btn btn-primary" data-translate="Start Playing" target="_blank">Start Playing</a>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const languageSelector = document.getElementById("language-selector");
+
+            if (!languageSelector) {
+                console.error("Element #language-selector not found!");
+                return;
+            }
+
+            let savedLanguage = localStorage.getItem("language") || "en";
+
+            const translations = {
+                en: {
+                    "dashboard": "User Dashboard",
+                    "Home": "Home",
+                    "Lessons": "Lessons",
+                    "Test": "Test",
+                    "Log Out": "Log Out",
+                    "Welcome to Your Dashboard": "Welcome to Your Dashboard",
+                    "Access your lessons, take tests, and enjoy your learning experience.": "Access your lessons, take tests, and enjoy your learning experience.",
+                    "Play Area": "Play Area",
+                    "This is a small interactive section for users.": "This is a small interactive section for users.",
+                    "Start Playing": "Start Playing"
+                },
+                ar: {
+                    "dashboard": "لوحة المستخدم",
+                    "Home": "الرئيسية",
+                    "Lessons": "الدروس",
+                    "Test": "الاختبار",
+                    "Log Out": "تسجيل الخروج",
+                    "Welcome to Your Dashboard": "مرحبًا بك في لوحة التحكم",
+                    "Access your lessons, take tests, and enjoy your learning experience.": "يمكنك الوصول إلى دروسك، وإجراء الاختبارات، والاستمتاع بتجربة التعلم الخاصة بك.",
+                    "Play Area": "منطقة اللعب",
+                    "This is a small interactive section for users.": "هذه منطقة تفاعلية صغيرة للمستخدمين.",
+                    "Start Playing": "ابدأ اللعب"
+                },
+                pl: {
+                    "dashboard": "Panel użytkownika",
+                    "Home": "Strona główna",
+                    "Lessons": "Lekcje",
+                    "Test": "Test",
+                    "Log Out": "Wyloguj się",
+                    "Welcome to Your Dashboard": "Witamy w panelu użytkownika",
+                    "Access your lessons, take tests, and enjoy your learning experience.": "Uzyskaj dostęp do lekcji, rób testy i ciesz się nauką.",
+                    "Play Area": "Strefa gry",
+                    "This is a small interactive section for users.": "To mała interaktywna sekcja dla użytkowników.",
+                    "Start Playing": "Zacznij grać"
+                }
+            };
+
+            function applyLanguageSettings(lang) {
+                console.log("Applying language:", lang);
+                localStorage.setItem("language", lang);
+                document.documentElement.lang = lang;
+                document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+                translatePage(lang);
+            }
+
+            function translatePage(lang) {
+                document.querySelectorAll("[data-translate]").forEach(el => {
+                    const key = el.getAttribute("data-translate");
+                    if (translations[lang] && translations[lang][key]) {
+                        fadeText(el, translations[lang][key]);
+                    } else {
+                        console.warn(`No translation found for "${key}" in "${lang}"`);
+                    }
+                });
+            }
+
+            function fadeText(el, newText) {
+                el.style.opacity = 0;
+                setTimeout(() => {
+                    el.textContent = newText;
+                    el.style.opacity = 1;
+                }, 300);
+            }
+
+            // تطبيق اللغة المحفوظة عند تحميل الصفحة
+            applyLanguageSettings(savedLanguage);
+            languageSelector.value = savedLanguage;
+
+            languageSelector.addEventListener("change", function () {
+                applyLanguageSettings(this.value);
+            });
+        });
+    </script>
+
+</body>
+</html>
